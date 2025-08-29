@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>🎮 API de Juegos - Documentación</title>
-  <style>
+  <title> ⚾ API de Jugadores MLB - Documentación</title>
+ <style>
     body {
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       background: #121212;
@@ -134,96 +134,99 @@
       to { opacity: 1; transform: translateY(0); }
     }
   </style>
+
 </head>
 <body>
   <div class="container">
-    <h1>🎮 API de Juegos</h1>
-    <p class="subtitle">Sistema de gestión de videojuegos con Node.js + Express + MySQL</p>
+    <h1> ⚾ API de Jugadores MLB</h1>
+    <p class="subtitle">Sistema de gestión estadística de jugadores de béisbol profesional con PHP + PDO + MySQL</p>
 
-    <div class="status">✅ Servidor activo en el puerto {{PORT}}</div>
+    <!-- Estado del servidor -->
+    <div class="status">✅ Servidor activo en el puerto <span id="port">CARGANDO</span></div>
 
-    <!-- Sección: Géneros -->
+    <!-- Sección: Jugadores -->
     <div class="section">
-      <h2 class="section-title">📚 Géneros</h2>
+      <h2 class="section-title">👨‍球员 Jugadores</h2>
       <ul>
-        <li><span class="badge">GET</span> <strong>/api/generos</strong> <br><small>Obtiene todos los géneros disponibles</small></li>
-        <li><span class="badge">GET</span> <strong>/api/generos/:id</strong> <br><small>Obtiene un género específico por ID</small></li>
-        <li><span class="badge">POST</span> <strong>/api/generos</strong> <br><small>Crea un nuevo género (JSON: { nombre })</small></li>
-        <li><span class="badge">PUT</span> <strong>/api/generos/:id</strong> <br><small>Actualiza un género existente</small></li>
-        <li><span class="badge">DELETE</span> <strong>/api/generos/:id</strong> <br><small>Elimina un género por ID</small></li>
+        <li>
+          <span class="badge">GET</span> <strong>/api/jugadores</strong>
+          <br><small>Obtiene todos los jugadores registrados con sus estadísticas completas</small>
+        </li>
+        <li>
+          <span class="badge">GET</span> <strong>/api/jugadores/:id</strong>
+          <br><small>Obtiene un jugador específico por su ID</small>
+        </li>
+        <li>
+          <span class="badge">POST</span> <strong>/api/jugadores</strong>
+          <br><small>Crea un nuevo jugador. Envía un JSON con al menos <code>nombre</code>.</small>
+          <br><code>{
+  "nombre": "Mike Trout",
+  "año_debut": 2011,
+  "home_runs": 379,
+  "war": 102.2,
+  "fecha_nacimiento": "1993-08-07",
+  "lugar_nacimiento": "Vineland, NJ, USA",
+  "posiciones": "CF"
+}</code>
+        </li>
+        <li>
+          <span class="badge">PUT</span> <strong>/api/jugadores/:id</strong>
+          <br><small>Actualiza los datos de un jugador existente. Solo se actualizan los campos enviados.</small>
+        </li>
+        <li>
+          <span class="badge">DELETE</span> <strong>/api/jugadores/:id</strong>
+          <br><small>Elimina permanentemente un jugador por su ID</small>
+        </li>
       </ul>
     </div>
 
-    <!-- Sección: Plataformas -->
-    <div class="section">
-      <h2 class="section-title">🕹️ Plataformas</h2>
-      <ul>
-        <li><span class="badge">GET</span> <strong>/api/plataformas</strong> <br><small>Lista todas las plataformas</small></li>
-        <li><span class="badge">GET</span> <strong>/api/plataformas/:id</strong> <br><small>Obtiene una plataforma por ID</small></li>
-        <li><span class="badge">POST</span> <strong>/api/plataformas</strong> <br><small>Crea una nueva plataforma (JSON: { nombre })</small></li>
-        <li><span class="badge">PUT</span> <strong>/api/plataformas/:id</strong> <br><small>Actualiza una plataforma existente</small></li>
-        <li><span class="badge">DELETE</span> <strong>/api/plataformas/:id</strong> <br><small>Elimina una plataforma por ID</small></li>
-      </ul>
-    </div>
-
-    <!-- Sección: Juegos -->
-    <div class="section">
-      <h2 class="section-title">🎯 Juegos</h2>
-      <ul>
-        <li><span class="badge">GET</span> <strong>/api/juegos</strong> <br><small>Obtiene todos los juegos con sus relaciones (género, plataforma)</small></li>
-        <li><span class="badge">GET</span> <strong>/api/juegos/:id</strong> <br><small>Obtiene un juego específico por ID</small></li>
-        <li><span class="badge">POST</span> <strong>/api/juegos</strong> <br><small>Crea un nuevo juego. Usa <code>multipart/form-data</code> con campo <code>imagen</code></small></li>
-        <li><span class="badge">PUT</span> <strong>/api/juegos/:id</strong> <br><small>Actualiza un juego existente. También admite nueva imagen</small></li>
-        <li><span class="badge">DELETE</span> <strong>/api/juegos/:id</strong> <br><small>Elimina un juego por ID (la imagen se borra del servidor)</small></li>
-      </ul>
-    </div>
-
-    <!-- Sección: Dashboard -->
-    <div class="section">
-      <h2 class="section-title">📊 Resumen (Dashboard)</h2>
-      <ul>
-        <li><span class="badge">GET</span> <strong>/api/dashboard/resumen</strong> <br><small>Devuelve estadísticas: total juegos, géneros, plataformas, juegos por género, etc.</small></li>
-      </ul>
-    </div>
-
-    <!-- Subida de imágenes -->
-    <h2>🖼️ Subida de Imágenes</h2>
+    <!-- Campos disponibles -->
+    <h2>📋 Campos Disponibles</h2>
     <div class="info-box">
-      <p><strong>Multer</strong> maneja la subida de imágenes:</p>
+      <p><strong>Campos principales:</strong></p>
       <ul style="padding-left: 15px;">
-        <li>Las imágenes se guardan en: <code>uploads/juegos/img/</code></li>
-        <li>Nombre generado automáticamente (ej: <code>juego_1722234567890-123456789.jpg</code>)</li>
-        <li>Acceso público en: <code>http://localhost:{{PORT}}/uploads/juegos/img/nombre-imagen.jpg</code></li>
+        <li><code>nombre</code> (string, obligatorio)</li>
+        <li><code>años_en_mlb</code>, <code>año_debut</code>, <code>año_retiro</code> (int)</li>
+        <li><code>all_star_appearances</code>, <code>home_runs</code>, <code>hits</code> (int)</li>
+        <li><code>promedio_bateo</code>, <code>ops</code>, <code>war</code> (decimal)</li>
+        <li><code>fecha_nacimiento</code>, <code>fecha_debut</code> (date, formato <code>YYYY-MM-DD</code>)</li>
+        <li><code>lugar_nacimiento</code>, <code>posiciones</code> (varchar)</li>
       </ul>
     </div>
 
     <!-- Base de datos -->
     <h2>🔌 Base de Datos</h2>
     <div class="info-box">
-      <p>Conexión a MySQL usando <code>mysql2</code>. Modelo relacional entre juegos, géneros y plataformas.</p>
-      <p>Configuración cargada desde <code>.env</code> (HOST, USER, PASS, DB, PORT).</p>
+      <p>Conexión a MySQL usando <code>PDO</code>. Tabla: <code>jugadores</code>.</p>
+      <p>El campo <code>nombre</code> es único (insensible a mayúsculas).</p>
     </div>
 
-    <!-- Procesos -->
-    <h2>🛠️ Procesos del Servidor</h2>
+    <!-- Características -->
+    <h2>🛠️ Características de la API</h2>
     <div class="info-box">
       <ul style="padding-left: 0;">
-        <li><strong>CORS:</strong> Habilitado para todas las solicitudes</li>
-        <li><strong>Body Parser:</strong> JSON y form-data soportados</li>
-        <li><strong>Multer:</strong> Middleware para subir y procesar imágenes</li>
-        <li><strong>Logging:</strong> Middleware de depuración activo (ver consola del servidor)</li>
+        <li><strong>Validaciones:</strong> Nombre obligatorio, fechas válidas, números no negativos</li>
+        <li><strong>Errores claros:</strong> Mensajes detallados con códigos HTTP (400, 404, 500)</li>
+        <li><strong>Seguridad:</strong> Consultas preparadas (PDO), sin inyecciones SQL</li>
+        <li><strong>Logs:</strong> Errores registrados con <code>error_log()</code></li>
+        <li><strong>API RESTful:</strong> Métodos HTTP estándar (GET, POST, PUT, DELETE)</li>
       </ul>
     </div>
 
     <!-- Footer -->
     <div class="footer">
-      API desarrollada con Express.js • <em>Actualizado: <span id="fecha"></span></em>
+      API desarrollada con PHP 8 + PDO • <em>Actualizado: <span id="fecha"></span></em>
       <p>Desarrollado por <a href="https://www.arsistema.com" target="_blank">Ar Sistema</a></p>
     </div>
   </div>
 
   <script>
+    // Mostrar fecha actual
     document.getElementById('fecha').textContent = new Date().toLocaleString('es-ES');
+
+    // Intentar detectar el puerto (desde la URL)
+    const port = window.location.port || (window.location.protocol === 'https:' ? '443' : '80');
+    document.getElementById('port').textContent = port;
   </script>
 </body>
 </html>
